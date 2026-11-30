@@ -1,0 +1,20 @@
+.result-message {
+  text-align: center;
+}
+
+.result-message h2 {
+  margin-bottom: 10px;
+}
+
+.result-message p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.result-success h2 {
+  color: var(--success);
+}
+
+.result-failure h2 {
+  color: var(--error);
+}

@@ -1,5 +1,5 @@
-create database db_temp;
-USE db_temp;
+create database member_service;
+USE member_service;
 
 CREATE TABLE tbl_member (
     mem_no INT UNSIGNED auto_increment		,
