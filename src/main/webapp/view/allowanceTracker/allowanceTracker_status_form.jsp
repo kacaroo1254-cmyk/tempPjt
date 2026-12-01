@@ -1,0 +1,70 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<jsp:include page="../include/title.jsp" />
+</head>
+<body>
+	
+	<jsp:include page="../include/header.jsp" />
+	
+	<jsp:include page="../include/nav.jsp" />
+	
+	<section>
+	
+		<div class="section_wrap">
+		
+			<h3>용돈 관리</h3>
+			<p>원하는 메뉴를 선택하세요.</p>
+			
+			<div class="at_list">
+			
+				<table>
+				
+					<thead>
+					
+						<tr>
+						
+							<th>날짜</th>
+							<th>수입</th>
+							<th>지출</th>
+							<th>내역</th>
+							<th>합계</th>
+							
+						</tr>
+						
+					</thead>
+					
+					
+					<tbody>
+					
+						<c:forEach var="item" items="${dtos}">
+						
+							<tr>
+							
+								<td>${item.reg_date}</td>
+								<td>${item.income}</td>
+								<td>${item.expense}</td>
+								<td>${item.history}</td>
+								<td>${item.total}</td>
+								
+							</tr>
+							
+						</c:forEach>
+						
+					</tbody>
+				</table>
+			
+			</div>
+		
+		</div>
+		
+	</section>
+	
+	<jsp:include page="../include/footer.jsp" />
+
+</body>
+</html>

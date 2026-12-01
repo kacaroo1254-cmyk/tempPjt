@@ -1,6 +1,6 @@
 package com.office.allowanceTracker;
 
-public class allowanceTrackerDto {
+public class AllowanceTrackerDto {
 	
 	private String mem_id;
 	private int income;
@@ -9,18 +9,31 @@ public class allowanceTrackerDto {
 	private int total;		
 	private String reg_date;
 	
-	public allowanceTrackerDto() {
+	
+	public AllowanceTrackerDto() {
 		// TODO Auto-generated constructor stub
 	}
 
-	public allowanceTrackerDto(String mem_id, int income, int expense, String history) {
+	
+	public AllowanceTrackerDto(String mem_id, int income, int expense, String history) {
 		this.mem_id = mem_id;
 		this.income = income;
 		this.expense = expense;
 		this.history = history;
 
 	}
+	
 
+	public AllowanceTrackerDto(String mem_id, int income, int expense, String history, int total, String reg_date) {
+		this.mem_id = mem_id;
+		this.income = income;
+		this.expense = expense;
+		this.history = history;
+		this.total = total;
+		this.reg_date = reg_date;
+	}
+
+	
 	public String getMem_id() {
 		return mem_id;
 	}

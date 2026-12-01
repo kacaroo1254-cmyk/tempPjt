@@ -20,6 +20,12 @@
 				&nbsp;&nbsp; | &nbsp;&nbsp;
 				<a href="${pageContext.request.contextPath}/modify.mem">정보수정</a>
 				&nbsp;&nbsp; | &nbsp;&nbsp;
+				<a href="${pageContext.request.contextPath}/allowanceTracker_home.ats">용돈기입장</a>
+				&nbsp;&nbsp; | &nbsp;&nbsp;
+				<a href="${pageContext.request.contextPath}/diary_service.dir">다이어리 서비스</a>
+				&nbsp;&nbsp; | &nbsp;&nbsp;
+				<a href="${pageContext.request.contextPath}/todolist.tdl">할일목록</a>
+				&nbsp;&nbsp; | &nbsp;&nbsp;
 			</c:otherwise>
 			
 		</c:choose>
