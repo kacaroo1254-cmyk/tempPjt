@@ -74,7 +74,7 @@ public class DiaryController extends HttpServlet {
 	}
 	private String generateView(String viewName) {
 		
-		return "view/diary/" + viewName + ".jsp";
+		return "/view/diary/" + viewName + ".jsp";
 		 
 	}
 }

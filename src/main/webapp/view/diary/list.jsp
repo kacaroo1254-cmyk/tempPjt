@@ -9,6 +9,8 @@
 <meta charset="UTF-8">
 <jsp:include page="../include/title.jsp"/>
 
+<link href="./res/css/diary/diarylist.css" rel="stylesheet">
+
 <jsp:include page="../include/diary/diary.jsp"/>
 </head>
 <body>
@@ -16,7 +18,7 @@
 	<jsp:include page="../include/header.jsp"/>
 	<jsp:include page="../include/nav.jsp"/>
 	
-	<article>
+	<section>
 		<div class = "article_wrap">
 		
 		<h3>THIS PAGE IS MY DIARIES</h3>
@@ -32,8 +34,8 @@
 				
 				<c:forEach var="item" items="${myDiaries}">
 					<tr>
-						<td>${item.diaryWord}</td>
-						<td>${item.diaryRegDate}</td>
+						<td>${item.diary_word}</td>
+						<td>${item.diary_reg_date}</td>
 					</tr>
 				</c:forEach>
 			
@@ -43,10 +45,10 @@
 		</div>
 		
 	
-	</article>
+	</section>
 	
 	
-	<jsp:include page="../include/footer.jsp"/>
+<jsp:include page="../include/footer.jsp"/>
 
 </body>
 </html>

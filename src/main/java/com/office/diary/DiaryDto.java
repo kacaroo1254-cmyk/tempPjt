@@ -2,125 +2,104 @@ package com.office.diary;
 
 public class DiaryDto {
 
-	private int	diaryNo;
-	private String diaryWord;
-//	private String memId;
-	private String diaryRegDate;
-	private String diaryModDate;
-	
-	private int mem_no;
+	private int	diary_no;
+	private String diary_word;
 	private String mem_id;
-	private String mem_pw;
-	private String mem_mail;
-	private String mem_phone;
-	private int mem_is;
-	private String mem_reg_date;
-	private String mem_mod_date;
+	private String diary_reg_date;
+	private String diary_mod_date;
 	
 	public DiaryDto() {}
 
-	public DiaryDto(String diaryWord, String mem_id) {
+
+
+
+
+	public DiaryDto(int diary_no, String diary_word, String mem_id, String diary_reg_date, String diary_mod_date) {
 		super();
-		this.diaryWord = diaryWord;
+		this.diary_no = diary_no;
+		this.diary_word = diary_word;
 		this.mem_id = mem_id;
+		this.diary_reg_date = diary_reg_date;
+		this.diary_mod_date = diary_mod_date;
 	}
 
-	public int getDiaryNo() {
-		return diaryNo;
+
+
+
+
+
+
+	public int getDiary_no() {
+		return diary_no;
 	}
 
-	public void setDiaryNo(int diaryNo) {
-		this.diaryNo = diaryNo;
+
+
+
+	public void setDiary_no(int diary_no) {
+		this.diary_no = diary_no;
 	}
 
-	public String getDiaryWord() {
-		return diaryWord;
+
+
+
+	public String getDiary_word() {
+		return diary_word;
 	}
 
-	public void setDiaryWord(String diaryWord) {
-		this.diaryWord = diaryWord;
+
+
+
+	public void setDiary_word(String diary_word) {
+		this.diary_word = diary_word;
 	}
 
-	public String getDiaryRegDate() {
-		return diaryRegDate;
-	}
 
-	public void setDiaryRegDate(String diaryRegDate) {
-		this.diaryRegDate = diaryRegDate;
-	}
 
-	public String getDiaryModDate() {
-		return diaryModDate;
-	}
-
-	public void setDiaryModDate(String diaryModDate) {
-		this.diaryModDate = diaryModDate;
-	}
-
-	public int getMem_no() {
-		return mem_no;
-	}
-
-	public void setMem_no(int mem_no) {
-		this.mem_no = mem_no;
-	}
 
 	public String getMem_id() {
 		return mem_id;
 	}
 
+
+
+
 	public void setMem_id(String mem_id) {
 		this.mem_id = mem_id;
 	}
 
-	public String getMem_pw() {
-		return mem_pw;
+
+
+
+	public String getDiary_reg_date() {
+		return diary_reg_date;
 	}
 
-	public void setMem_pw(String mem_pw) {
-		this.mem_pw = mem_pw;
+
+
+
+	public void setDiary_reg_date(String diary_reg_date) {
+		this.diary_reg_date = diary_reg_date;
 	}
 
-	public String getMem_mail() {
-		return mem_mail;
+
+
+
+	public String getDiary_mod_date() {
+		return diary_mod_date;
 	}
 
-	public void setMem_mail(String mem_mail) {
-		this.mem_mail = mem_mail;
+
+
+
+	public void setDiary_mod_date(String diary_mod_date) {
+		this.diary_mod_date = diary_mod_date;
 	}
 
-	public String getMem_phone() {
-		return mem_phone;
-	}
 
-	public void setMem_phone(String mem_phone) {
-		this.mem_phone = mem_phone;
-	}
 
-	public int getMem_is() {
-		return mem_is;
-	}
 
-	public void setMem_is(int mem_is) {
-		this.mem_is = mem_is;
-	}
 
-	public String getMem_reg_date() {
-		return mem_reg_date;
-	}
-
-	public void setMem_reg_date(String mem_reg_date) {
-		this.mem_reg_date = mem_reg_date;
-	}
-
-	public String getMem_mod_date() {
-		return mem_mod_date;
-	}
-
-	public void setMem_mod_date(String mem_mod_date) {
-		this.mem_mod_date = mem_mod_date;
-	}
-	
 
 
 }
