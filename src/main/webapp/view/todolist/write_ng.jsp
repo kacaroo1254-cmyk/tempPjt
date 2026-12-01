@@ -18,7 +18,7 @@
 	<article>
 		<div class="article_wrap">
 		
-		 <h2>TO DO LIST 등록 성공!</h2>
+		 <h2>TO DO LIST 등록 실패!</h2>
             <a href="<%= request.getContextPath() %>/todolist.tdl">
                 돌아가기
             </a>

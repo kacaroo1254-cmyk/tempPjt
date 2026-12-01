@@ -7,7 +7,7 @@ public class TodolistDto {
 		private String mem_id;	
 		private String todo_content;
 		private int todo_complete;
-		private String diaryRegDate;
+		private String todo_RegDate;
 		
 		public TodolistDto() {}
 
@@ -17,7 +17,7 @@ public class TodolistDto {
 			this.mem_id = mem_id;
 			this.todo_content = todo_content;
 			this.todo_complete = todo_complete;
-			this.diaryRegDate = diaryRegDate;
+			this.todo_RegDate = todo_RegDate;
 		}
 		
 		
@@ -60,13 +60,15 @@ public class TodolistDto {
 			this.todo_complete = todo_complete;
 		}
 
-		public String getDiaryRegDate() {
-			return diaryRegDate;
+		public String getTodo_RegDate() {
+			return todo_RegDate;
 		}
 
-		public void setDiaryRegDate(String diaryRegDate) {
-			this.diaryRegDate = diaryRegDate;
+		public void setTodo_RegDate(String todo_RegDate) {
+			this.todo_RegDate = todo_RegDate;
 		}
+
+	
 		
 		
 	

@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.List;
 
 
 @WebServlet("*.tdl")
@@ -53,6 +54,18 @@ public class TodolistContloller extends HttpServlet {
 
 	        break;
 	        
+		case "/todolist_list.tdl":
+			
+			todolistService = new TodolistService(new TodolistDao());
+			
+			List<TodolistDto>myTodolistDtos = todolistService.getMyTodolist(request, response);
+			
+			nextPage = generateView("list");
+			
+			break;
+	        
+	    
+	        
 	     
 		}
 			
@@ -77,7 +90,7 @@ public class TodolistContloller extends HttpServlet {
 	}
 	
 	private String generateView(String viewName) {
-		return "view/todolist/" + viewName + ".jsp";
+		return "/view/todolist/" + viewName + ".jsp";
 	}
 
 }
