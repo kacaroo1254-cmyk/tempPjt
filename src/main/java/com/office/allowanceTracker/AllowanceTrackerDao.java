@@ -36,6 +36,7 @@ public class AllowanceTrackerDao {
 			
 			while(rs.next()) {
 				
+				int at_no = rs.getInt("at_no");
 				String mem_id = rs.getString("mem_id");
 				int income = rs.getInt("income");
 				int expense = rs.getInt("expense");
@@ -43,7 +44,7 @@ public class AllowanceTrackerDao {
 				int total = rs.getInt("total");
 				String reg_date = rs.getString("reg_date");
 				
-				AllowanceTrackerDto allowanceTrackerDto = new AllowanceTrackerDto(mem_id, income, expense, history, total, reg_date);
+				AllowanceTrackerDto allowanceTrackerDto = new AllowanceTrackerDto(at_no, mem_id, income, expense, history, total, reg_date);
 				
 				dtos.add(allowanceTrackerDto);
 				
@@ -163,6 +164,50 @@ public class AllowanceTrackerDao {
 	}
 	
 	
+	public int updateAllowanceTracker(AllowanceTrackerDto allowanceTrackerDto) {
+		
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		
+		int result = -1;
+		
+		try {
+			
+			Class.forName(DatabaseInfo.DRIVER);
+			
+			conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
+			
+			String sql = "UPDATE tbl_allowance_tracker SET income = ?, expense = ?, history = ? WHERE at_no = ?";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setInt(1, allowanceTrackerDto.getIncome());
+			pstmt.setInt(2, allowanceTrackerDto.getExpense());
+			pstmt.setString(3, allowanceTrackerDto.getHistory());
+			pstmt.setInt(4, allowanceTrackerDto.getAt_no());
+			
+			result = pstmt.executeUpdate();
+			
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		} finally {
+			
+			try {
+				
+				if(pstmt != null) pstmt.close();
+				if(conn != null) conn.close();
+				
+			} catch (Exception e2) {
+				
+				e2.printStackTrace();
+			}
+		}
+		
+		return result;
+		
+	}
 	
 
 }

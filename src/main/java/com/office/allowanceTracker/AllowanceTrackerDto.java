@@ -2,6 +2,7 @@ package com.office.allowanceTracker;
 
 public class AllowanceTrackerDto {
 	
+	private int at_no;
 	private String mem_id;
 	private int income;
 	private int expense;	
@@ -24,7 +25,9 @@ public class AllowanceTrackerDto {
 	}
 	
 
-	public AllowanceTrackerDto(String mem_id, int income, int expense, String history, int total, String reg_date) {
+	public AllowanceTrackerDto(int at_no, String mem_id, int income, int expense, String history, int total,
+			String reg_date) {
+		this.at_no = at_no;
 		this.mem_id = mem_id;
 		this.income = income;
 		this.expense = expense;
@@ -33,7 +36,7 @@ public class AllowanceTrackerDto {
 		this.reg_date = reg_date;
 	}
 
-	
+
 	public String getMem_id() {
 		return mem_id;
 	}
@@ -83,4 +86,14 @@ public class AllowanceTrackerDto {
 	}
 
 
+	public int getAt_no() {
+		return at_no;
+	}
+
+	public void setAt_no(int at_no) {
+		this.at_no = at_no;
+	}
+
+	
+	
 }

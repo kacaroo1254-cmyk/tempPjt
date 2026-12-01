@@ -86,6 +86,23 @@ public class AllowanceTrackerController extends HttpServlet {
 			nextPage = generateView("/allowanceTracker_status_form");
 			
 			break;
+			
+		case "/allowanceTracker_status_modify.ats":
+			
+			nextPage = generateView("/allowanceTracker_status_modify");
+			
+		case "/allowanceTracker_status_modify_confirm.ats":
+			
+			allowanceTrackerService = new AllowanceTrackerService(new AllowanceTrackerDao());
+			
+			int resultForModifyStatus = allowanceTrackerService.modifyStatus(request, response);
+			
+			request.setAttribute("resultForModifyStatus", resultForModifyStatus);
+			
+			nextPage = generateView("/allowanceTracker_status_modify_result");
+			
+			break;
+			
 		}
 		
 		RequestDispatcher dispatcher = request.getRequestDispatcher(nextPage);

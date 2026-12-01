@@ -50,6 +50,9 @@
 								<td>${item.expense}</td>
 								<td>${item.history}</td>
 								<td>${item.total}</td>
+								<td>
+									<a href="${pageContext.request.contextPath}/allowanceTracker_status_modify.ats?at_no=${item.at_no}">수정</a>
+								<td>
 								
 							</tr>
 							
