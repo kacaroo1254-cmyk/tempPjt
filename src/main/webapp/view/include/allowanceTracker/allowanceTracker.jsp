@@ -42,5 +42,30 @@
 			
 		}
 	}
+	
+	
+	const modifyForm = () => {
+		
+		console.log("modifyForm() 호출됨");
+		
+		let form = document.modify_form;
+		
+		if (form.income.value === "") {
+			alert("수입 금액을 입력하세요.");
+			form.income.focus();
+			
+		} else if (form.expense.value === "") {
+			alert("지출 금액을 입력하세요.");
+			form.expense.focus();
+			
+		} else if (form.history.value === "") {
+			alert("설명을 입력하세요.");
+			form.history.focus();
+			
+		} else {
+			form.submit();
+			
+		}
+	}
 
 </script>
