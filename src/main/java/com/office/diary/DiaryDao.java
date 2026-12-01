@@ -23,11 +23,11 @@ public class DiaryDao {
 			Class.forName(DatabaseInfo.DRIVER);
 			
 			conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
-			String sql = "insert into tbl_diary(diaryWord, memId) values(?, ?)";
+			String sql = "insert into tbl_diary(diary_word, mem_id) values(?, ?)";
 			
 			pstmt = conn.prepareStatement(sql);
 			
-			pstmt.setString(1, diaryDto.getDiaryWord());
+			pstmt.setString(1, diaryDto.getDiary_word());
 			pstmt.setString(2, diaryDto.getMem_id());
 			
 			result = pstmt.executeUpdate();
@@ -78,35 +78,14 @@ public class DiaryDao {
 			rs = pstmt.executeQuery();
 			
 			while (rs.next()) {
-				int diaryNo = rs.getInt("diaryNo");
-				String diaryWord = rs.getString("diaryWord");
+				
+				int diary_no = rs.getInt("diary_no");
+				String diary_word = rs.getString("diary_word");
 				String mem_id = rs.getString("mem_id");
-				String diaryRegDate = rs.getString("diaryRegDate");
-				String diaryModDate = rs.getString("diaryModDate");
-				int mem_no = rs.getInt("mem_no");
-				String mem_pw = rs.getString("mem_pw");
-				String mem_mail = rs.getString("mem_mail");
-				String mem_phone = rs.getString("mem_phone");
-				int mem_is = rs.getInt("mem_is");
-				String mem_reg_date = rs.getString("mem_reg_date");
-				String mem_mod_date = rs.getString("mem_mod_date");
+				String diary_reg_date = rs.getString("diary_reg_date");
+				String diary_mod_date = rs.getString("diary_mod_date");
 				
-				DiaryDto diaryDto = new DiaryDto();
-				
-				diaryDto.setDiaryNo(diaryNo);
-				diaryDto.setDiaryWord(diaryWord);
-				diaryDto.setDiaryRegDate(diaryRegDate);
-				diaryDto.setDiaryModDate(diaryModDate);
-				
-				diaryDto.setMem_no(mem_no);
-				diaryDto.setMem_id(mem_id);
-				diaryDto.setMem_pw(mem_pw);
-				diaryDto.setMem_is(mem_is);
-				diaryDto.setMem_mail(mem_mail);
-				diaryDto.setMem_phone(mem_phone);
-				diaryDto.setDiaryRegDate(diaryRegDate);
-				diaryDto.setDiaryModDate(diaryModDate);
-				
+				DiaryDto diaryDto = new DiaryDto(diary_no, diary_word, null, diary_reg_date, null);
 				diaryDtos.add(diaryDto);
 				
 			}

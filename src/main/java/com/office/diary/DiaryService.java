@@ -21,9 +21,9 @@ public class DiaryService {
 		String diaryWord = request.getParameter("diaryWord");
 		
 		HttpSession session = request.getSession();
-		String signinedMemberId = String.valueOf(session.getAttribute("signinedMemberId"));
+		String signinedMemberId = String.valueOf(session.getAttribute("signinedId"));
 		
-		DiaryDto diaryDto = new DiaryDto(diaryWord, signinedMemberId);
+		DiaryDto diaryDto = new DiaryDto(0, diaryWord, signinedMemberId, null, null);
 		
 		int result = diaryDao.insertNewDiary(diaryDto);
 		
@@ -32,7 +32,7 @@ public class DiaryService {
 
 	public List<DiaryDto> getMyDiaries(HttpServletRequest request, HttpServletResponse response) {
 		
-		String signInedMemberId = String.valueOf(request.getSession().getAttribute("signInedMemberId"));
+		String signInedMemberId = String.valueOf(request.getSession().getAttribute("signinedId"));
 		
 		List<DiaryDto> myDiaries = diaryDao.selectDiariesByMemId(signInedMemberId);
 		

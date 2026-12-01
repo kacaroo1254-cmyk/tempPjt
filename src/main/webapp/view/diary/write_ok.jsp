@@ -13,7 +13,7 @@
 	<jsp:include page="../include/header.jsp"/>
 	<jsp:include page="../include/nav.jsp"/>
 	
-	<article>
+	<section>
 		<div class = "article_wrap">
 		
 		<h3> DIARY WRITE SUCCESS</h3>
@@ -21,7 +21,7 @@
 		</div>
 		
 	
-	</article>
+	</section>
 	
 	
 	<jsp:include page="../include/footer.jsp"/>

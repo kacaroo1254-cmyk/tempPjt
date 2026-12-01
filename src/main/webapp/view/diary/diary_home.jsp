@@ -13,24 +13,25 @@
 	<jsp:include page="../include/header.jsp"/>
 	<jsp:include page="../include/nav.jsp"/>
 	
-	<article>
-		<div class = "article_wrap">
+	<section>
+		<div class = "section_wrap">
 		
 		<h3>다이어리 홈</h3>
 		<a>원하는 옵션을 입력하시오.</a>
 		
-		
-		<a href="${pageContext.request.contextPath}/diary_write_form.dir">다이어리 작성</a>
-	    <a href="${pageContext.request.contextPath}/diary_list.dir">다이어리 목록</a>
+		<div class="at_list">
+			
+			<a href="${pageContext.request.contextPath}/diary_write_form.dir">다이어리 작성</a>
+		    <a href="${pageContext.request.contextPath}/diary_list.dir">다이어리 목록</a>
 		
 
+		</div>	
+		
 		</div>
 		
+	</section>
 	
-	</article>
-	
-	
-	<jsp:include page="../include/footer.jsp"/>
+	<jsp:include page="../include/footer.jsp" />
 
 </body>
 </html>
