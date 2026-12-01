@@ -1,0 +1,55 @@
+package com.office.allowanceTracker;
+
+import java.util.List;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+public class AllowanceTrackerService {
+	
+	final private AllowanceTrackerDao allowanceTrackerDao;
+	
+	public AllowanceTrackerService(AllowanceTrackerDao allowanceTrackerDao) {
+		this.allowanceTrackerDao = allowanceTrackerDao;
+	}
+	
+	
+	public int addExpense (HttpServletRequest request, HttpServletResponse response) {
+		
+		String mem_id = (String) request.getSession().getAttribute("signinedId");
+		
+		int expense = Integer.parseInt(request.getParameter("expense"));
+		String history = request.getParameter("history");
+		
+		AllowanceTrackerDto allowanceTrackerDto = new AllowanceTrackerDto(mem_id, 0, expense, history);
+		
+		int result = allowanceTrackerDao.insertExpense(allowanceTrackerDto);
+		
+		return result;
+	}
+
+
+	public int addIncome(HttpServletRequest request, HttpServletResponse response) {
+		
+		String mem_id = (String) request.getSession().getAttribute("signinedId");
+
+		int income = Integer.parseInt(request.getParameter("income"));
+		String history = request.getParameter("history");
+		
+		AllowanceTrackerDto allowanceTrackerDto = new AllowanceTrackerDto(mem_id, income, 0, history);
+		
+		int result = allowanceTrackerDao.insertIncome(allowanceTrackerDto);
+		
+		return result;
+	}
+
+
+	public List<AllowanceTrackerDto> getStatus(HttpServletRequest request, HttpServletResponse response) {
+		
+		String mem_id = (String) request.getSession().getAttribute("signinedId");
+		
+		return allowanceTrackerDao.getAllowanceTrackerById(mem_id);
+		
+	}
+
+}
