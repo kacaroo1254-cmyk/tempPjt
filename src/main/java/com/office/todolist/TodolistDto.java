@@ -1,5 +1,73 @@
 package com.office.todolist;
 
 public class TodolistDto {
+	
+	
+		private int todo_no; 
+		private String mem_id;	
+		private String todo_content;
+		private int todo_complete;
+		private String diaryRegDate;
+		
+		public TodolistDto() {}
 
+		public TodolistDto(int todo_no, String mem_id, String todo_content, int todo_complete, String diaryRegDate) {
+			super();
+			this.todo_no = todo_no;
+			this.mem_id = mem_id;
+			this.todo_content = todo_content;
+			this.todo_complete = todo_complete;
+			this.diaryRegDate = diaryRegDate;
+		}
+		
+		
+
+		public TodolistDto(String mem_id, String todo_content) {
+			super();
+			this.mem_id = mem_id;
+			this.todo_content = todo_content;
+		}
+
+		public int getTodo_no() {
+			return todo_no;
+		}
+
+		public void setTodo_no(int todo_no) {
+			this.todo_no = todo_no;
+		}
+
+		public String getMem_id() {
+			return mem_id;
+		}
+
+		public void setMem_id(String mem_id) {
+			this.mem_id = mem_id;
+		}
+
+		public String getTodo_content() {
+			return todo_content;
+		}
+
+		public void setTodo_content(String todo_content) {
+			this.todo_content = todo_content;
+		}
+
+		public int getTodo_complete() {
+			return todo_complete;
+		}
+
+		public void setTodo_complete(int todo_complete) {
+			this.todo_complete = todo_complete;
+		}
+
+		public String getDiaryRegDate() {
+			return diaryRegDate;
+		}
+
+		public void setDiaryRegDate(String diaryRegDate) {
+			this.diaryRegDate = diaryRegDate;
+		}
+		
+		
+	
 }
