@@ -5,7 +5,24 @@
 		console.log("writeForm()");
 		
 		let form = document.write_form;
-		if (form.todo_content.value === ''){
+		
+		if (form.todo_content.value === '') {
+		alert ("please input todo!!");
+		form.todo_content.focus();
+		
+		} else {
+		form.submit();
+		
+		}
+		
+	}
+	
+	const updateForm = () => {
+		console.log("updateForm()");
+		
+		let form = document.update_form;
+		
+		if (form.todo_content.value === '') {
 		alert ("please input todo!!");
 		form.todo_content.focus();
 		
