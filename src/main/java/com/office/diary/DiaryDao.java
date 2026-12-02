@@ -256,6 +256,66 @@ public class DiaryDao {
 		
 		return result;
 	}
+
+	public List<DiaryDto> searchDiariesByMemId(String signinedMemberId, String diary_Word) {
+		
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		
+		List<DiaryDto> diaryDtos = new ArrayList<DiaryDto>();
+		
+		try {
+			
+			Class.forName(DatabaseInfo.DRIVER);
+			
+			conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
+			String sql = "select * from tbl_diary "
+			           + "where mem_id = ? "
+			           + "and diary_word like ?";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setString(1,signinedMemberId);
+			pstmt.setString(2, "%" + diary_Word + "%");
+			
+
+			
+			rs = pstmt.executeQuery();
+			
+			while (rs.next()) {
+				
+				int diary_no = rs.getInt("diary_no");
+				String diary_word = rs.getString("diary_word");
+				String diary_reg_date = rs.getString("diary_reg_date");
+			
+				
+				DiaryDto diaryDto = new DiaryDto(diary_no, diary_word, null, diary_reg_date, null);
+				diaryDtos.add(diaryDto);
+				
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}finally {
+			
+			try {
+				
+				if(rs != null)rs.close();
+				if(pstmt != null)pstmt.close();
+				if(conn != null)conn.close();
+				
+				
+			} catch (Exception e2) {
+				e2.printStackTrace();
+			}
+			
+		}
+		
+		
+		return diaryDtos;
+	}
 	
 
 }

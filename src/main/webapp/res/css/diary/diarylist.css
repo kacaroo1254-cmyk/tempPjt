@@ -149,43 +149,21 @@
     background-color: #b91c1c;
 }
 
-/* 다이어리 목록 검색 버튼 */
-.article_wrap > input.basic_input_button {
-    display: block;
-    width: 90px;
-    height: 38px;
-    margin: 0 0 15px auto;
-
-    background-color: #2563eb;
-    color: #ffffff;
-
-    border: none;
-    border-radius: 8px;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-/* 검색 버튼 마우스 호버 */
-.article_wrap > input.basic_input_button:hover {
-    background-color: #1d4ed8;
-}
-
-/* 검색 버튼 클릭 효과 */
-.article_wrap > input.basic_input_button:active {
-    transform: scale(0.97);
+/* 검색 영역 */
+form[name="search_form"] {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
 }
 
 /* 검색 입력창 */
-.article_wrap > textarea.basic_input {
-    display: inline-block;
-
+form[name="search_form"] .basic_input {
     width: 250px;
-    height: 38px;
-    padding: 9px 12px;
+    height: 40px;
+    padding: 10px 12px;
+    margin: 0;
 
     border: 1px solid #cbd5e1;
     border-radius: 8px;
@@ -197,23 +175,20 @@
     box-sizing: border-box;
     resize: none;
     outline: none;
-
-    vertical-align: middle;
 }
 
-/* 검색창 클릭 효과 */
-.article_wrap > textarea.basic_input:focus {
+/* 검색 입력창 클릭 효과 */
+form[name="search_form"] .basic_input:focus {
     border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 /* 검색 버튼 */
-.article_wrap > input.basic_input_button {
-    display: inline-block;
-
+form[name="search_form"] .basic_input_button {
     width: 90px;
-    height: 38px;
-    margin: 0 0 0 8px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
 
     background-color: #2563eb;
     color: #ffffff;
@@ -223,28 +198,10 @@
 
     font-size: 14px;
     font-weight: bold;
-
     cursor: pointer;
-    vertical-align: middle;
 }
 
 /* 검색 버튼 호버 효과 */
-.article_wrap > input.basic_input_button:hover {
+form[name="search_form"] .basic_input_button:hover {
     background-color: #1d4ed8;
-}
-
-/* 검색 영역 오른쪽 정렬 */
-.article_wrap:has(> textarea.basic_input) {
-    text-align: right;
-}
-
-/* 제목 가운데 정렬 */
-.article_wrap > h3 {
-    text-align: center;
-}
-
-/* 검색 영역과 테이블 사이 간격 */
-.article_wrap > textarea.basic_input ~ table {
-    margin-top: 15px;
-    text-align: left;
 }

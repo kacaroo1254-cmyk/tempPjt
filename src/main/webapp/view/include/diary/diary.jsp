@@ -50,5 +50,14 @@
 		}		
 	}
 
+	
+	const searchDiary = () => {
+		
+		console.log("searchDiary() CALLED");
+		
+		let form = document.search_form;
+		
+		form.submit();
+	}
 
 </script>

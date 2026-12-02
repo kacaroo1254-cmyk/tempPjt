@@ -91,9 +91,21 @@ public class DiaryController extends HttpServlet {
 			diaryService = new DiaryService(new DiaryDao());
 			int resultForModify = diaryService.modify(request, response);
 			
-		
+			request.setAttribute("resultForModify", resultForModify);
 			
 			nextPage = generateView("modify_result");
+			
+			break;
+			
+		case "/diary_search.dir":
+			
+			diaryService = new DiaryService(new DiaryDao());
+			
+			List<DiaryDto> myDiarySearch = diaryService.searchDiaries(request, response);
+			
+			request.setAttribute("myDiaries", myDiarySearch);
+			
+			nextPage = generateView("list");
 			
 			break;
 		

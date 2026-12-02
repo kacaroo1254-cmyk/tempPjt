@@ -85,4 +85,17 @@ public class DiaryService {
 		return result;
 	}
 
+	public List<DiaryDto> searchDiaries(HttpServletRequest request, HttpServletResponse response) {
+		
+		String diary_Word = request.getParameter("diaryWord");
+		
+		HttpSession session = request.getSession();
+		String signinedMemberId = String.valueOf(session.getAttribute("signinedId"));
+		
+		List<DiaryDto> myDiaries = diaryDao.searchDiariesByMemId(signinedMemberId, diary_Word);
+		
+		
+		return myDiaries;
+	}
+
 }
