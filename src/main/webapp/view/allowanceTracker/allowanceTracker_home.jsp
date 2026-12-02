@@ -6,6 +6,7 @@
 <head>
 <meta charset="UTF-8">
 <jsp:include page="../include/title.jsp" />
+<link rel="stylesheet" href="${pageContext.request.contextPath}/res/css/allowanceTracker/home.css">
 </head>
 <body>
 	
@@ -19,6 +20,11 @@
 		
 			<h3>용돈 관리</h3>
 			<p>원하는 메뉴를 선택하세요.</p>
+			
+			<div class="at_balance">
+				<span>현재 잔액</span>
+				<strong>${balance}원</strong>
+			</div>
 			
 			<div class="at_list">
 			
