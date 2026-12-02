@@ -51,6 +51,14 @@ public class AllowanceTrackerService {
 		return allowanceTrackerDao.getAllowanceTrackerById(mem_id);
 		
 	}
+	
+	public List<AllowanceTrackerDto> getStatus(HttpServletRequest request, HttpServletResponse response,
+			String startDate, String endDate, String type) {
+		
+		String mem_id = (String) request.getSession().getAttribute("signinedId");
+		
+		return allowanceTrackerDao.getAllowanceTrackerById(mem_id, startDate, endDate, type);
+	}
 
 	
 	public int modifyStatus(HttpServletRequest request, HttpServletResponse response) {

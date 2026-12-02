@@ -36,6 +36,15 @@ public class AllowanceTrackerController extends HttpServlet {
 		switch(command) {
 		case "/allowanceTracker_home.ats":
 			
+			allowanceTrackerService = new AllowanceTrackerService(new AllowanceTrackerDao());
+			List<AllowanceTrackerDto> homeDtos = allowanceTrackerService.getStatus(request, response);
+			
+			int balance = 0;
+			if (homeDtos != null && !homeDtos.isEmpty()) {
+				balance = homeDtos.get(0).getTotal();
+			}
+			request.setAttribute("balance", balance);
+			
 			nextPage = generateView("/allowanceTracker_home");
 			
 			break;
@@ -79,7 +88,21 @@ public class AllowanceTrackerController extends HttpServlet {
 		case "/allowanceTracker_status_form.ats":
 			
 			allowanceTrackerService = new AllowanceTrackerService(new AllowanceTrackerDao());
-			List<AllowanceTrackerDto> dtos = allowanceTrackerService.getStatus(request, response);
+			String startDate = request.getParameter("startDate");
+			String endDate = request.getParameter("endDate");
+			String type = request.getParameter("type");
+			if (type == null || type.trim().isEmpty()) {
+				type = "all";
+			}
+			
+			List<AllowanceTrackerDto> dtos;
+			if ((startDate == null || startDate.trim().isEmpty())
+					&& (endDate == null || endDate.trim().isEmpty())
+					&& "all".equals(type)) {
+				dtos = allowanceTrackerService.getStatus(request, response);
+			} else {
+				dtos = allowanceTrackerService.getStatus(request, response, startDate, endDate, type);
+			}
 			
 			request.setAttribute("dtos", dtos);
 			
