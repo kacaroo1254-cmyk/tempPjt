@@ -68,7 +68,8 @@ public class DiaryDao {
 			String sql = "select * from tbl_diary td "
 					+ "join tbl_member tm "
 					+ "on td.mem_id = tm.mem_id "
-					+ "where td.mem_id = ?";
+					+ "where td.mem_id = ?" 
+					+ "order by td.diary_reg_date desc";
 			
 			pstmt = conn.prepareStatement(sql);
 			
@@ -109,6 +110,151 @@ public class DiaryDao {
 		}
 		
 		return diaryDtos;
+	}
+
+	public int delete(int diary_no) {
+		
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			int result = -1;
+			
+		try {
+			
+			Class.forName(DatabaseInfo.DRIVER);
+			
+			conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
+			String sql = "delete from tbl_diary "
+						+ "where diary_no = ?";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setInt(1, diary_no);
+		
+			
+			result = pstmt.executeUpdate();
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}finally {
+			
+			try {
+				
+				if(pstmt != null)pstmt.close();
+				if(conn != null)conn.close();
+				
+				
+			} catch (Exception e2) {
+				e2.printStackTrace();
+			}
+			
+		}
+		
+		return result;
+		
+	}
+
+	public DiaryDto selectDiaryDtoByDiaryNo(int no) {
+		
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<DiaryDto> diaryDtos = new ArrayList<DiaryDto>();
+		
+		try {
+			
+			Class.forName(DatabaseInfo.DRIVER);
+			
+			conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
+			String sql = "select * from tbl_diary where diary_no =?";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setInt(1, no);
+
+			
+			rs = pstmt.executeQuery();
+			
+			while (rs.next()) {
+				
+				int diary_no = rs.getInt("diary_no");
+				String diary_word = rs.getString("diary_word");
+				String diary_reg_date = rs.getString("diary_reg_date");
+			
+				
+				DiaryDto diaryDto = new DiaryDto(diary_no, diary_word, null, diary_reg_date, null);
+				diaryDtos.add(diaryDto);
+				
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}finally {
+			
+			try {
+				
+				if(rs != null)rs.close();
+				if(pstmt != null)pstmt.close();
+				if(conn != null)conn.close();
+				
+				
+			} catch (Exception e2) {
+				e2.printStackTrace();
+			}
+			
+		}
+		
+		return diaryDtos.get(0);
+	
+	}
+
+	public int update(DiaryDto diaryDto) {
+		
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		int result = -1;
+		
+		try {
+			
+			Class.forName(DatabaseInfo.DRIVER);
+			
+			conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
+			String sql = "update tbl_diary "
+			           + "set diary_word = ? "
+			           + "where diary_no = ?";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setString(1, diaryDto.getDiary_word());
+			pstmt.setInt(2, diaryDto.getDiary_no());
+			
+
+			
+			result = pstmt.executeUpdate();
+			
+		
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}finally {
+			
+			try {
+				
+			
+				if(pstmt != null)pstmt.close();
+				if(conn != null)conn.close();
+				
+				
+			} catch (Exception e2) {
+				e2.printStackTrace();
+			}
+			
+		}
+		
+		
+		return result;
 	}
 	
 

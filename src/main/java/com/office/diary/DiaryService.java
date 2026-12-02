@@ -41,4 +41,48 @@ public class DiaryService {
 		return myDiaries;
 	}
 
+	public int delete(HttpServletRequest request, HttpServletResponse response) {
+		
+		int diary_no = Integer.parseInt(request.getParameter("diary_no"));
+		int result = diaryDao.delete(diary_no);
+		
+		if (result > 0) {
+			
+			System.out.println("[DiaryService] DELETE SUCCESS");
+			
+		} else {
+			
+			System.out.println("[DiaryService] DELETE FAIL");
+		}
+		return result;
+	}
+	
+
+	public void selectDiaryDto(HttpServletRequest request, HttpServletResponse response) {
+		int diary_no = Integer.parseInt(request.getParameter("diary_no"));
+		
+		DiaryDto selectedDiaryDto = diaryDao.selectDiaryDtoByDiaryNo(diary_no);
+		
+		request.setAttribute("selectedDiaryDto", selectedDiaryDto);
+	}
+
+	public int modify(HttpServletRequest request, HttpServletResponse response) {
+		int diary_no = Integer.parseInt(request.getParameter("diary_no"));
+		
+		String diary_Word = request.getParameter("diaryWord");
+		DiaryDto diaryDto = new DiaryDto(0, diary_Word, null, null, null);
+		
+		diaryDto.setDiary_no(diary_no);
+		int result = diaryDao.update(diaryDto);
+		
+		if (result > 0) {
+			System.out.println("[DiaryService] MODIFY SUCCESS");
+			
+		} else {
+			System.out.println("[DiaryService] MODIFY FAIL");
+			
+		}
+		return result;
+	}
+
 }

@@ -1,4 +1,4 @@
-
+/* 다이어리 목록 전체 영역 */
 .article_wrap:has(table) {
     width: 90%;
     max-width: 900px;
@@ -10,14 +10,15 @@
     box-sizing: border-box;
 }
 
+/* 페이지 제목 */
 .article_wrap h3 {
     text-align: center;
     font-size: 24px;
     color: #234bb0;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
-
+/* 테이블 기본 디자인 */
 .article_wrap table {
     width: 100%;
     border: none;
@@ -27,55 +28,123 @@
     table-layout: fixed;
 }
 
-
+/* 테이블 제목 영역 */
 .article_wrap thead {
     background-color: #2563eb;
     color: #ffffff;
 }
 
 .article_wrap th {
-    padding: 15px;
+    padding: 15px 10px;
     border: none;
     font-size: 15px;
     text-align: center;
+    box-sizing: border-box;
 }
 
-
-.article_wrap th:first-child {
-    width: 70%;
-}
-
-.article_wrap th:last-child {
-    width: 30%;
-}
-
-
+/* 테이블 데이터 영역 */
 .article_wrap td {
-    padding: 18px 15px;
+    padding: 18px 10px;
     border: none;
     border-bottom: 1px solid #e2e8f0;
     color: #334155;
     font-size: 14px;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+/* 첫 번째 열 : 일기 내용 */
+.article_wrap th:nth-child(1),
+.article_wrap td:nth-child(1) {
+    width: 40%;
+}
+
+.article_wrap td:nth-child(1) {
+    text-align: left;
+    white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
-
-.article_wrap td:first-child {
-    text-align: left;
-    white-space: pre-wrap;
-}
-
-
-.article_wrap td:last-child {
+/* 두 번째 열 : 작성일 */
+.article_wrap th:nth-child(2),
+.article_wrap td:nth-child(2) {
+    width: 30%;
     text-align: center;
+    white-space: nowrap;
+    word-break: normal;
 }
 
+/* 세 번째 열 : 관리 버튼 */
+.article_wrap th:nth-child(3),
+.article_wrap td:nth-child(3) {
+    width: 30%;
+    text-align: center;
+    white-space: nowrap;
+}
 
+/* 짝수 행 배경색 */
 .article_wrap tbody tr:nth-child(even) {
     background-color: #f8fafc;
 }
 
+/* 행 마우스 효과 */
 .article_wrap tbody tr:hover {
     background-color: #eff6ff;
     transition: background-color 0.2s;
+}
+
+/* 삭제 form 가로 배치 */
+.article_wrap td:nth-child(3) form {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    vertical-align: middle;
+}
+
+/* 수정 및 삭제 버튼 공통 디자인 */
+.article_wrap td:nth-child(3) a,
+.article_wrap td:nth-child(3) input[type="button"] {
+    display: inline-block;
+    width: 80px;
+    height: 40px;
+    line-height: 40px;
+    box-sizing: border-box;
+
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* 수정 버튼 */
+.article_wrap td:nth-child(3) a {
+    background-color: #2563eb;
+    margin-right: 5px;
+}
+
+/* 수정 버튼 마우스 효과 */
+.article_wrap td:nth-child(3) a:hover {
+    background-color: #1d4ed8;
+}
+
+/* 삭제 버튼 */
+.article_wrap td:nth-child(3) input[type="button"] {
+    background-color: #dc2626;
+}
+
+/* 삭제 버튼 마우스 효과 */
+.article_wrap td:nth-child(3) input[type="button"]:hover {
+    background-color: #b91c1c;
 }

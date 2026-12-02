@@ -75,3 +75,107 @@ form[name="write_form"] input[type="reset"] {
 form[name="write_form"] input[type="reset"]:hover {
     background-color: #dbe2ea;
 }
+
+/* 수정 폼 전체 영역 */
+.article_wrap:has(form[name="modify_form"]) {
+    width: 90%;
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    box-sizing: border-box;
+}
+
+/* 수정 폼 제목 */
+.article_wrap:has(form[name="modify_form"]) h2 {
+    text-align: center;
+    color: #24499a;
+    font-size: 26px;
+    margin-bottom: 30px;
+}
+
+/* form 영역 */
+form[name="modify_form"] {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 안내 문구 */
+form[name="modify_form"] p {
+    text-align: center;
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+/* 다이어리 입력창 */
+form[name="modify_form"] textarea {
+    display: block;
+    width: 100%;
+    min-height: 250px;
+    padding: 20px;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #334155;
+    resize: vertical;
+    outline: none;
+    transition: 0.2s;
+}
+
+/* 입력창 클릭 효과 */
+form[name="modify_form"] textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* 버튼 가로 배치 */
+form[name="modify_form"] .button_wrap {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* 버튼 공통 디자인 */
+form[name="modify_form"] .basic_input_button {
+    width: 140px;
+    height: 45px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* MODIFY 버튼 */
+form[name="modify_form"] input[type="button"] {
+    background-color: #2563eb;
+    color: white;
+}
+
+form[name="modify_form"] input[type="button"]:hover {
+    background-color: #1d4ed8;
+}
+
+/* RESET 버튼 */
+form[name="modify_form"] input[type="reset"] {
+    background-color: #e9edf3;
+    color: #334155;
+}
+
+form[name="modify_form"] input[type="reset"]:hover {
+    background-color: #cbd5e1;
+}
