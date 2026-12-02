@@ -16,7 +16,7 @@
 	<section>
 		<div class = "article_wrap">
 		
-		<h3> DIARY WRITE SUCCESS</h3>
+		<h3>팀장 메롱ㅋ</h3>
 
 		</div>
 		

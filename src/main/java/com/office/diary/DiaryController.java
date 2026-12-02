@@ -63,6 +63,37 @@ public class DiaryController extends HttpServlet {
 			request.setAttribute("myDiaries", myDiaries);
 			
 			nextPage = generateView("list");
+			
+			break;
+			
+		case "/diary_delete.dir":
+			
+			diaryService = new DiaryService(new DiaryDao());
+			int resultForDelete = diaryService.delete(request, response);
+			
+			request.setAttribute("resultForDelete", resultForDelete);
+			
+			nextPage = generateView("delete_result");
+			
+			break;
+			
+		case "/diary_modify.dir":
+			
+			diaryService = new DiaryService(new DiaryDao());
+			diaryService.selectDiaryDto(request, response);
+			
+			nextPage = generateView("modify_form");
+			
+			break;
+			
+		case "/diary_modify_confirm.dir":
+			
+			diaryService = new DiaryService(new DiaryDao());
+			int resultForModify = diaryService.modify(request, response);
+			
+			nextPage = generateView("modify_result");
+			
+			break;
 		
 		}
 		RequestDispatcher dispatcher = request.getRequestDispatcher(nextPage);
