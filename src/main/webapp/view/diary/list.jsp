@@ -23,11 +23,18 @@
 		
 		<h3>THIS PAGE IS MY DIARIES</h3>
 		
+		<form action="<%=request.getContextPath() %>/diary_search.dir"
+							method="get"
+							name="search_form">
+		
         <textarea
                 class="basic_input"
                 name="diaryWord"
                 placeholder="Input Word!!"></textarea>
-		<input class="basic_input_button" type="submit" value="검색" onclick = "searchDiary();">
+                
+		<input class="basic_input_button" type="button" value="검색" onclick = "searchDiary();">
+		
+		</form>
 		<table border = "1">
 			<thead>
 				<tr>
