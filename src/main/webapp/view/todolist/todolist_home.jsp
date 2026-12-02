@@ -17,7 +17,7 @@
             <a href="<%= request.getContextPath() %>/todolist_write_form.tdl">
                 WRITE TODO
             </a>
-            
+            &nbsp;&nbsp; | &nbsp;&nbsp;
             <a href="<%= request.getContextPath() %>/todolist_list.tdl">
     			TODO LIST
 			</a>

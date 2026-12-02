@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.office.DatabaseInfo;
-import com.office.diary.DiaryDto;
 
 public class TodolistDao {
 	
@@ -100,21 +99,21 @@ public class TodolistDao {
 			
 				
 			while (rs.next()) {
-				 int todo_no = rs.getInt("todo_no");
-		            String mem_id = rs.getString("mem_id");
-		            String todo_content = rs.getString("todo_content");
-		            int todo_complete = rs.getInt("todo_complete");
-		            String todo_RegDate = rs.getString("todo_RegDate");
+				int todo_no = rs.getInt("todo_no");
+	            String mem_id = rs.getString("mem_id");
+	            String todo_content = rs.getString("todo_content");
+	            int todo_complete = rs.getInt("todo_complete");
+	            String todo_RegDate = rs.getString("todo_RegDate");
 
-		            TodolistDto todolistDto = new TodolistDto();
+	            TodolistDto todolistDto = new TodolistDto();
 
-		            todolistDto.setTodo_no(todo_no);
-		            todolistDto.setMem_id(mem_id);
-		            todolistDto.setTodo_content(todo_content);
-		            todolistDto.setTodo_complete(todo_complete);
-		            todolistDto.setTodo_RegDate(todo_RegDate);
+	            todolistDto.setTodo_no(todo_no);
+	            todolistDto.setMem_id(mem_id);
+	            todolistDto.setTodo_content(todo_content);
+	            todolistDto.setTodo_complete(todo_complete);
+	            todolistDto.setTodo_RegDate(todo_RegDate);
 
-		            todolistDtos.add(todolistDto);
+	            todolistDtos.add(todolistDto);
 		        }
 			
 		} catch (Exception e) {
@@ -142,5 +141,172 @@ public class TodolistDao {
 		
 		
 	}
+	
+
+	public int updateTodolistComplete(int todo_no, String mem_id) {
+	
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    int result = -1;
+	
+	    try {
+	        Class.forName(DatabaseInfo.DRIVER);
+	
+	        conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
+	
+	        String sql = "update tbl_todolist "
+	                   + "set todo_complete = 1 - todo_complete "
+	                   + "where todo_no = ? and mem_id = ?";
+	
+	        pstmt = conn.prepareStatement(sql);
+	
+	        pstmt.setInt(1, todo_no);
+	        pstmt.setString(2, mem_id);
+	
+	        result = pstmt.executeUpdate();
+	
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	
+	    } finally {
+	        try {
+	            if (pstmt != null) pstmt.close();
+	            if (conn != null) conn.close();
+	
+	        } catch (Exception e2) {
+	            e2.printStackTrace();
+	        }
+	    }
+	
+	    return result;
+	}
+	
+	public int deleteTodolist(int todo_no, String mem_id) {
+
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    int result = -1;
+
+	    try {
+	        Class.forName(DatabaseInfo.DRIVER);
+
+	        conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);;
+
+	        String sql = "delete from tbl_todolist "
+	                   + "where todo_no = ? and mem_id = ?";
+
+	        pstmt = conn.prepareStatement(sql);
+
+	        pstmt.setInt(1, todo_no);
+	        pstmt.setString(2, mem_id);
+
+	        result = pstmt.executeUpdate();
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+
+	    } finally {
+	        try {
+	            if (pstmt != null) pstmt.close();
+	            if (conn != null) conn.close();
+
+	        } catch (Exception e2) {
+	            e2.printStackTrace();
+	        }
+	    }
+
+	    return result;
+	}
+	
+	public int updateTodolist(int todo_no, String mem_id, String todo_content) {
+
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    int result = -1;
+
+	    try {
+	        Class.forName(DatabaseInfo.DRIVER);
+
+	        conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
+
+	        String sql = "update tbl_todolist "
+	                   + "set todo_content = ? "
+	                   + "where todo_no = ? and mem_id = ?";
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setString(1, todo_content);
+	        pstmt.setInt(2, todo_no);
+	        pstmt.setString(3, mem_id);
+
+	        result = pstmt.executeUpdate();
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+
+	    } finally {
+	        try {
+	            if (pstmt != null) pstmt.close();
+	            if (conn != null) conn.close();
+
+	        } catch (Exception e2) {
+	            e2.printStackTrace();
+	        }
+	    }
+
+	    return result;
+	}
+	
+	public TodolistDto selectTodolistByTodoNo(int todo_no, String mem_id) {
+
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+
+	    TodolistDto todolistDto = null;
+
+	    try {
+	        Class.forName(DatabaseInfo.DRIVER);
+	        conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
+	        
+
+	        String sql = "select * from tbl_todolist "
+	                   + "where todo_no = ? and mem_id = ?";
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setInt(1, todo_no);
+	        pstmt.setString(2, mem_id);
+
+	        rs = pstmt.executeQuery();
+
+	        if (rs.next()) {
+
+	            todolistDto = new TodolistDto();
+
+	            todolistDto.setTodo_no(rs.getInt("todo_no"));
+	            todolistDto.setMem_id(rs.getString("mem_id"));
+	            todolistDto.setTodo_content(rs.getString("todo_content"));
+	            todolistDto.setTodo_complete(rs.getInt("todo_complete"));
+	            todolistDto.setTodo_RegDate(rs.getString("todo_RegDate"));
+
+	        }
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+
+	    } finally {
+
+	        try {
+	            if (rs != null) rs.close();
+	            if (pstmt != null) pstmt.close();
+	            if (conn != null) conn.close();
+
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        }
+	    }
+
+	    return todolistDto;
+	}
+	
 
 }

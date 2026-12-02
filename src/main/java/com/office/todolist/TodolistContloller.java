@@ -31,7 +31,7 @@ public class TodolistContloller extends HttpServlet {
 		switch (command) {
 		case "/todolist.tdl": 
 			
-			nextPage = generateView("write_form");
+			nextPage = generateView("todolist_home");
 			
 			break;
 			
@@ -63,6 +63,67 @@ public class TodolistContloller extends HttpServlet {
 			nextPage = generateView("list");
 			
 			break;
+			
+		case "/todolist_complete.tdl":
+			
+			todolistService = new TodolistService(new TodolistDao());
+			
+			int resultForComplete = todolistService.updateTodolistComplete(request, response);
+			
+			if (resultForComplete > 0) {
+		        nextPage = generateView("list");
+		        todolistService.getMyTodolist(request, response);
+		    } else {
+		        nextPage = generateView("list");
+		        todolistService.getMyTodolist(request, response);
+		    }
+			
+			break;
+			
+		case "/todolist_delete.tdl":
+			
+			todolistService = new TodolistService(new TodolistDao());
+			
+			int resultFordelete = todolistService.deleteTodolist(request, response);
+			
+			if (resultFordelete > 0) {
+		        nextPage = generateView("list");
+		        todolistService.getMyTodolist(request, response);
+		    } else {
+		        nextPage = generateView("list");
+		        todolistService.getMyTodolist(request, response);
+		    }
+			
+			break;
+			
+		case "/todolist_update.tdl":
+			
+			todolistService = new TodolistService(new TodolistDao());
+			
+			int resultForupdate = todolistService.updateTodolist(request, response);
+			
+			if (resultForupdate > 0) {
+		        nextPage = generateView("list");
+		        todolistService.getMyTodolist(request, response);
+		    } else {
+		        nextPage = generateView("list");
+		        todolistService.getMyTodolist(request, response);
+		    }
+			
+			break;
+			
+		case "/todolist_update_form.tdl":
+			
+			todolistService = new TodolistService(new TodolistDao());
+			
+			TodolistDto todolistDto = todolistService.getTodolistByTodoNo(request, response);
+			
+			request.setAttribute("todolistDto", todolistDto);
+			
+			nextPage = generateView("update_form");
+			
+			break;
+	        
 	        
 	    
 	        
