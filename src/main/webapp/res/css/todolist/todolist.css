@@ -1,0 +1,341 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #dbe2ea;
+    --surface: #ffffff;
+    --background: #f4f7fb;
+    --success: #15803d;
+    --error: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
+    color: var(--text);
+    background: var(--background);
+}
+
+section {
+    flex: 1;
+    width: 100%;
+    padding: 48px 20px;
+}
+
+.section_wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+.section_wrap h1,
+.section_wrap h2,
+.section_wrap h3 {
+    margin-top: 0;
+    color: #111827;
+}
+
+@media (max-width: 600px) {
+    section {
+        padding: 24px 12px;
+    }
+
+    .section_wrap {
+        padding: 24px 18px;
+    }
+}
+
+.todo_table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.todo_table th,
+.todo_table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+.todo_table th {
+    background: var(--background);
+    font-weight: bold;
+}
+
+.todo_table tr:hover {
+    background: #f8fafc;
+}
+
+/* 관리 버튼 영역 */
+.todo_table td:last-child {
+	width: 230px;
+    white-space: nowrap;
+}
+
+/* 각 버튼 폼 가로 배치 */
+.todo_table td:last-child form {
+    display: inline-block;
+    margin: 0 3px;
+}
+
+/* 버튼 디자인 */
+.todo_table input[type="submit"] {
+    width: auto;
+    min-width: 54px;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 7px;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* 마우스를 올렸을 때 */
+.todo_table input[type="submit"]:hover {
+    background: var(--primary-dark);
+}
+
+.todo_done {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+/* 완료 버튼 - 민트 그린 */
+.todo_table input[type="submit"].btn_complete {
+    background: #16A085;
+}
+
+/* 삭제 버튼 - 소프트 코랄 */
+.todo_table input[type="submit"].btn_delete {
+    background: #E76F7A;
+}
+
+/* 수정 버튼 - 블루 퍼플 */
+.todo_table input[type="submit"].btn_update {
+    background: #4F6BED;
+}
+
+/* 완료 상태 */
+.status_complete {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* 미완료 상태 */
+.status_incomplete {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #dbeafe;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* 할 일 입력창 */
+.todo_input {
+    width: 100%;
+    padding: 14px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.todo_input:focus {
+    border-color: var(--primary);
+}
+
+/* 등록 버튼 */
+.btn_write {
+    padding: 11px 24px;
+    border: none;
+    border-radius: 7px;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 초기화 버튼 */
+.btn_reset {
+    padding: 11px 24px;
+    margin-left: 6px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    color: var(--text);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.todo_input {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+}
+
+.btn_write,
+.btn_reset {
+    min-width: 120px;
+    padding: 11px 24px;
+    display: inline-block;
+}
+
+/* WRITE와 RESET 버튼 가로 정렬 */
+.btn_write,
+.btn_reset {
+    display: inline-block !important;
+    width: 120px;
+    margin: 0 5px 0 0;
+    vertical-align: middle;
+}
+
+.button_wrap {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+
+.button_wrap .btn_write,
+.button_wrap .btn_reset {
+     width: 140px;
+    height: 48px;
+    padding: 0;
+    font-size: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 등록 폼 전체 */
+.todo_form {
+    max-width: 640px;
+    margin: 30px auto 10px;
+}
+
+/* 입력창 */
+.todo_form .todo_input {
+    display: block;
+    width: 100%;
+    height: 54px;
+    padding: 0 18px;
+    margin: 0 0 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 16px;
+    background: #ffffff;
+}
+
+/* 입력창 선택 */
+.todo_form .todo_input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* 버튼 정렬 */
+.todo_form .button_wrap {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* 버튼 공통 */
+.todo_form .button_wrap input {
+    width: 140px;
+    height: 48px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* TODO HOME */
+.todo_home {
+    text-align: center;
+    padding: 60px 36px;
+}
+
+.todo_home h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.todo_home p {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.home_button_wrap {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.home_button_wrap a {
+    display: inline-block;
+    width: 180px;
+    padding: 16px;
+    border-radius: 9px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.home_btn_write {
+    background: var(--primary);
+}
+
+.home_btn_list {
+    background: #16A085;
+}
+
+.home_button_wrap a:hover {
+    opacity: 0.85;
+}
+
+.expire_date_wrap {
+    margin-bottom: 20px;
+}
+
+.expire_date_wrap label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.expire_date_wrap input[type="date"] {
+    width: 100%;
+    cursor: pointer;
+}
+
+.todo_expired {
+    color: #dc2626;
+    text-decoration: line-through;
+}

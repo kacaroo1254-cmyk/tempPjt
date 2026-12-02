@@ -48,6 +48,7 @@ public class TodolistContloller extends HttpServlet {
 
 	        if (resultForWrite > 0) {
 	            nextPage = generateView("write_ok");
+	            
 	        } else {
 	            nextPage = generateView("write_ng");
 	        }

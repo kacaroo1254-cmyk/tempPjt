@@ -19,11 +19,12 @@ public class TodolistService {
 	public int writeNewTodolist(HttpServletRequest request, HttpServletResponse response) {
 
 	    String todo_content = request.getParameter("todo_content");
+	    String todo_expire_date = request.getParameter("todo_expire_date");
 
 	    HttpSession session = request.getSession();
 	    String signinedMemberId = String.valueOf(session.getAttribute("signinedId"));
 
-	    TodolistDto todolistDto = new TodolistDto(signinedMemberId,todo_content);
+	    TodolistDto todolistDto = new TodolistDto(signinedMemberId,todo_content, todo_expire_date);
 
 	   
 
@@ -44,6 +45,7 @@ public class TodolistService {
 
 		    // request에 데이터 저장
 		    request.setAttribute("myTodolist", myTodolist);
+		    request.setAttribute("today", java.time.LocalDate.now().toString());
 
 		    return myTodolist;
 		}
@@ -77,11 +79,12 @@ public class TodolistService {
 		int todo_no = Integer.parseInt(request.getParameter("todo_no"));
 		
 		String todo_content = request.getParameter("todo_content");
+		String todo_expire_date = request.getParameter("todo_expire_date");
 
 		String signinedMemberId = String.valueOf(
 		        request.getSession().getAttribute("signinedId"));
 		
-		int result = todolistDao.updateTodolist(todo_no, signinedMemberId, todo_content);
+		int result = todolistDao.updateTodolist(todo_no, signinedMemberId, todo_content, todo_expire_date);
 		 
 		 return result;
 	
