@@ -23,6 +23,11 @@
 		
 		<h3>THIS PAGE IS MY DIARIES</h3>
 		
+        <textarea
+                class="basic_input"
+                name="diaryWord"
+                placeholder="Input Word!!"></textarea>
+		<input class="basic_input_button" type="submit" value="검색" onclick = "searchDiary();">
 		<table border = "1">
 			<thead>
 				<tr>

@@ -16,7 +16,7 @@
 	<section>
 		<div class = "article_wrap">
 		
-		<h3>팀장 메롱ㅋ</h3>
+		<h3>성공이지렁 팀장 메롱ㅋ</h3>
 
 		</div>
 		
