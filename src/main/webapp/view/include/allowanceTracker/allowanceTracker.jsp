@@ -50,7 +50,11 @@
 		
 		let form = document.modify_form;
 		
-		if (form.income.value === "") {
+		if (form.reg_date.value === "") {
+			alert("날짜와 시간을 입력하세요.");
+			form.reg_date.focus();
+			
+		} else if (form.income.value === "") {
 			alert("수입 금액을 입력하세요.");
 			form.income.focus();
 			
@@ -67,5 +71,5 @@
 			
 		}
 	}
-
+		
 </script>

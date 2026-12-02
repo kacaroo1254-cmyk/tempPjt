@@ -21,10 +21,12 @@
 			
 				<c:when test="${resultForAddExpense > 0}">
 					<p>지출 작성이 완료되었습니다.</p>
+					<a href="${pageContext.request.contextPath}/allowanceTracker_status_form.ats">돌아가기</a>
 				</c:when>
 				
 				<c:otherwise>
 					<p>지출 작성에 실패했습니다. 다시 시도해주세요.</p>
+					<a href="${pageContext.request.contextPath}/allowanceTracker_status_form.ats">돌아가기</a>
 				</c:otherwise>
 			
 			</c:choose>
