@@ -26,13 +26,15 @@ public class AllowanceTrackerDao {
 			
 			conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
 			
-			String sql = "SELECT * FROM tbl_allowance_tracker WHERE mem_id = ?";
+			String sql = "SELECT * FROM tbl_allowance_tracker WHERE mem_id = ? ORDER BY at_no ASC";
 			
 			pstmt = conn.prepareStatement(sql);
 			
 			pstmt.setString(1, id);
 			
 			rs = pstmt.executeQuery();
+			
+			int runningTotal = 0;
 			
 			while(rs.next()) {
 				
@@ -41,7 +43,8 @@ public class AllowanceTrackerDao {
 				int income = rs.getInt("income");
 				int expense = rs.getInt("expense");
 				String history = rs.getString("history");
-				int total = rs.getInt("total");
+				runningTotal += income - expense;
+				int total = runningTotal;
 				String reg_date = rs.getString("reg_date");
 				
 				AllowanceTrackerDto allowanceTrackerDto = new AllowanceTrackerDto(at_no, mem_id, income, expense, history, total, reg_date);
@@ -67,6 +70,8 @@ public class AllowanceTrackerDao {
 				e2.printStackTrace();
 			}
 		}
+		
+		java.util.Collections.reverse(dtos);
 		
 		return dtos;
 		
@@ -185,6 +190,49 @@ public class AllowanceTrackerDao {
 			pstmt.setInt(2, allowanceTrackerDto.getExpense());
 			pstmt.setString(3, allowanceTrackerDto.getHistory());
 			pstmt.setInt(4, allowanceTrackerDto.getAt_no());
+			
+			result = pstmt.executeUpdate();
+			
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		} finally {
+			
+			try {
+				
+				if(pstmt != null) pstmt.close();
+				if(conn != null) conn.close();
+				
+			} catch (Exception e2) {
+				
+				e2.printStackTrace();
+			}
+		}
+		
+		return result;
+		
+	}
+	
+	
+	public int deleteAllowanceTracker(int at_no) {
+		
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		
+		int result = -1;
+		
+		try {
+			
+			Class.forName(DatabaseInfo.DRIVER);
+			
+			conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
+			
+			String sql = "DELETE FROM tbl_allowance_tracker WHERE at_no = ?";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setInt(1, at_no);
 			
 			result = pstmt.executeUpdate();
 			

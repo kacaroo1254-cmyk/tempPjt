@@ -6,6 +6,7 @@
 <head>
 <meta charset="UTF-8">
 <jsp:include page="../include/title.jsp" />
+<link rel="stylesheet" href="${pageContext.request.contextPath}/res/css/allowanceTracker/status.css">
 </head>
 <body>
 	
@@ -33,6 +34,7 @@
 							<th>지출</th>
 							<th>내역</th>
 							<th>합계</th>
+							<th>관리</th>
 							
 						</tr>
 						
@@ -51,13 +53,20 @@
 								<td>${item.history}</td>
 								<td>${item.total}</td>
 								<td>
-									<a href="${pageContext.request.contextPath}/allowanceTracker_status_modify.ats?at_no=${item.at_no}">수정</a>
-								<td>
-								
-							</tr>
+								    <a class="at_modify_link" href="${pageContext.request.contextPath}/allowanceTracker_status_modify.ats?at_no=${item.at_no}">
+								        수정
+								    </a>
+								    
+								    <a class="at_delete_link" href="${pageContext.request.contextPath}/allowanceTracker_status_delete.ats?at_no=${item.at_no}"
+									   onclick="return confirm('정말 삭제하시겠습니까?');">
+									    삭제
+									</a>
+								</td>
 							
-						</c:forEach>
+							</tr>
 						
+						</c:forEach>
+
 					</tbody>
 				</table>
 			

@@ -55,17 +55,43 @@ public class AllowanceTrackerService {
 	
 	public int modifyStatus(HttpServletRequest request, HttpServletResponse response) {
 		
-//		int at_no = Integer.parseInt(request.getParameter("at_no"));
-//		int income = Integer.parseInt(request.getParameter("income"));
-//		int expense = Integer.parseInt(request.getParameter("expense"));
-//		String history = request.getParameter("history");
+		int at_no = Integer.parseInt(request.getParameter("at_no"));
+		int income = Integer.parseInt(request.getParameter("income"));
+		int expense = Integer.parseInt(request.getParameter("expense"));
+		String history = request.getParameter("history");
 		
-//		AllowanceTrackerDto allowanceTrackerDto = new AllowanceTrackerDto(at_no, null, income, expense, history, 0, null);
+		AllowanceTrackerDto allowanceTrackerDto = new AllowanceTrackerDto(at_no, null, income, expense, history, 0, null);
 		
-//		int result = allowanceTrackerDao.updateAllowanceTracker(allowanceTrackerDto);
+		int result = allowanceTrackerDao.updateAllowanceTracker(allowanceTrackerDto);
 		
-//		return result;
-		return 0;
+		return result;
+
+	}
+
+
+	public void getStatusByAtNo(HttpServletRequest request, HttpServletResponse response) {
+
+		String mem_id = (String) request.getSession().getAttribute("signinedId");
+		
+		List<AllowanceTrackerDto> dtos = allowanceTrackerDao.getAllowanceTrackerById(mem_id);
+		
+		int at_no = Integer.parseInt(request.getParameter("at_no"));
+		
+		for (AllowanceTrackerDto dto : dtos) {
+		    if (dto.getAt_no() == at_no) {
+		        request.setAttribute("dto", dto);
+		        break;
+		    }
+		}
+	}
+	
+	
+	public int deleteStatus(HttpServletRequest request, HttpServletResponse response) {
+		
+		int at_no = Integer.parseInt(request.getParameter("at_no"));
+		
+		return allowanceTrackerDao.deleteAllowanceTracker(at_no);
+
 	}
 	
 }

@@ -28,13 +28,15 @@
 				method="post" 
 				name="modify_form">
 				
-					<input type="hidden" name="at_no" value="${selectedDto.at_no}">
+					<input type="hidden" name="at_no" value="${dto.at_no}">
 					<br>
-					<input type="number" name="income" value="${selectedDto.income}" placeholder="Input income">
+					<input type="datetime-local" name="reg_date" value="${dto.reg_date}" placeholder="날짜와 시간을 입력하세요." required>
 					<br>
-					<input type="number" name="expense" value="${selectedDto.expense}" placeholder="Input expense">
+					<input type="number" name="income" value="${dto.income}" placeholder="수입을 입력하세요." required>
 					<br>
-					<input type="text" name="history" value="${selectedDto.history}" placeholder="Input history">
+					<input type="number" name="expense" value="${dto.expense}" placeholder="지출을 입력하세요." required>
+					<br>
+					<input type="text" name="history" value="${dto.history}" placeholder="내용을 입력하세요." required>
 					<br>
 					<input type="button" value="수정" onclick="modifyForm()">
 				

@@ -89,7 +89,12 @@ public class AllowanceTrackerController extends HttpServlet {
 			
 		case "/allowanceTracker_status_modify.ats":
 			
+			allowanceTrackerService = new AllowanceTrackerService(new AllowanceTrackerDao());
+			allowanceTrackerService.getStatusByAtNo(request, response);
+			
 			nextPage = generateView("/allowanceTracker_status_modify");
+			
+			break;
 			
 		case "/allowanceTracker_status_modify_confirm.ats":
 			
@@ -102,6 +107,19 @@ public class AllowanceTrackerController extends HttpServlet {
 			nextPage = generateView("/allowanceTracker_status_modify_result");
 			
 			break;
+			
+		case "/allowanceTracker_status_delete.ats":
+			
+			allowanceTrackerService = new AllowanceTrackerService(new AllowanceTrackerDao());
+			
+			int resultForDeleteStatus = allowanceTrackerService.deleteStatus(request, response);
+			
+			request.setAttribute("resultForDeleteStatus", resultForDeleteStatus);
+			
+			nextPage = generateView("/allowanceTracker_status_delete_result");
+			
+			break;
+			
 			
 		}
 		
