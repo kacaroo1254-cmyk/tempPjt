@@ -7,7 +7,7 @@
 <jsp:include page="../include/title.jsp" />
 
 <jsp:include page="../include/todolist/todolist.jsp" />
-
+<link rel="stylesheet" href="<%= request.getContextPath() %>/res/css/todolist/todolist.css">
 </head>
 <body>
 
@@ -15,8 +15,11 @@
 
 	<jsp:include page="../include/nav.jsp" />
 	
-	<article>
-		<div class="article_wrap">
+	<section>
+		<div class="section_wrap">
+		
+			<h2>WRITE TODO</h2>
+			<p>오늘 해야 할 일을 작성해 보세요.</p>
 		
 			
 			<form 
@@ -30,7 +33,7 @@
 			    <input class="basic_input_button" type="reset" value="RESET">
 			</form>
 		</div>
-	</article>
+	</section>
 	
 	<jsp:include page="../include/footer.jsp" />
 
