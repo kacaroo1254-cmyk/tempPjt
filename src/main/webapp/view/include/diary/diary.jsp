@@ -39,17 +39,16 @@
 		
 		let form = document.modify_form;
 		
-		if(form.diaryword.value.trim() === ''){
+		if(form.diaryWord.value.trim() === ''){
 			
-			alert('Input diary_word')
-			form.diary_word.focus();
+			alert('Input diaryword')
+			form.diaryWord.focus();
 			
 		}else{
 			form.submit();
 			
-		}
-		
-		
+		}		
 	}
+
 
 </script>

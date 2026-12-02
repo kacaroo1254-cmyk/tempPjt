@@ -91,6 +91,8 @@ public class DiaryController extends HttpServlet {
 			diaryService = new DiaryService(new DiaryDao());
 			int resultForModify = diaryService.modify(request, response);
 			
+		
+			
 			nextPage = generateView("modify_result");
 			
 			break;

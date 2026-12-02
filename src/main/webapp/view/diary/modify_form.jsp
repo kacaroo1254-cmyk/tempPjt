@@ -24,7 +24,7 @@
 			<h2>MODIFY FORM</h2>
 			
 			<form 
-			action="<%= request.getContextPath() %>/diary_modify.dir"
+			action="<%= request.getContextPath() %>/diary_modify_confirm.dir"
 			name="modify_form"
 			method="post">
 			
@@ -39,7 +39,7 @@
 			
             <div class="button_wrap">
             
-            	<input class="basic_button" type="button" value="MODIFY" onclick="modifyForm();">
+            	<input class="basic_button" type="button" value="MODIFY" onclick="modifyForm()">
  
                 <input class="basic_input_button"
                        type="reset" value="RESET">                                    
