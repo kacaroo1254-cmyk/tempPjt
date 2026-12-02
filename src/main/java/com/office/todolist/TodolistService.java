@@ -47,8 +47,57 @@ public class TodolistService {
 
 		    return myTodolist;
 		}
+	
+	public int updateTodolistComplete(HttpServletRequest request, HttpServletResponse response) {
+
+	    int todo_no = Integer.parseInt(request.getParameter("todo_no"));
+
+	    String signinedMemberId = String.valueOf(
+	            request.getSession().getAttribute("signinedId"));
+
+	    int result = todolistDao.updateTodolistComplete(todo_no, signinedMemberId);
+
+	    return result;
+	}
+	
+	public int deleteTodolist(HttpServletRequest request, HttpServletResponse response) {
 		
+		 int todo_no = Integer.parseInt(request.getParameter("todo_no"));
+
+		 String signinedMemberId = String.valueOf(
+		         request.getSession().getAttribute("signinedId"));
+
+		 int result = todolistDao.deleteTodolist(todo_no, signinedMemberId);
+
+		 return result;
+		}
+	
+	public int updateTodolist(HttpServletRequest request, HttpServletResponse response) {
+		
+		int todo_no = Integer.parseInt(request.getParameter("todo_no"));
+		
+		String todo_content = request.getParameter("todo_content");
+
+		String signinedMemberId = String.valueOf(
+		        request.getSession().getAttribute("signinedId"));
+		
+		int result = todolistDao.updateTodolist(todo_no, signinedMemberId, todo_content);
+		 
+		 return result;
 	
 	}
+	
+	public TodolistDto getTodolistByTodoNo(HttpServletRequest request, HttpServletResponse response) {
+		
+		int todo_no = Integer.parseInt(request.getParameter("todo_no"));
+		
+		String signinedMemberId = String.valueOf(
+		        request.getSession().getAttribute("signinedId"));
+		
+		TodolistDto todolistDto = todolistDao.selectTodolistByTodoNo(todo_no, signinedMemberId);
+		
+		return todolistDto;
+		
+	}
 
-
+}
