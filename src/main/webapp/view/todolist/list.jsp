@@ -30,6 +30,7 @@
 				    <td>todo_content</td>
 				    <td>todo_complete</td>
 				    <td>todo_RegDate</td>
+				    <td>만료일</td>
 				    <td>관리</td>
 				</tr>
 		</thead>
@@ -38,13 +39,18 @@
 				<c:forEach var="item" items="${myTodolist}">
 					<tr>
 					    <td>${item.todo_no}</td>
-					    <td class="${item.todo_complete == 1 ? 'todo_done' : ''}"> ${item.todo_content}</td>
+					    <td class="${not empty item.todo_expire_date and item.todo_expire_date < today
+    						? 'todo_expired'
+    						: (item.todo_complete == 1 ? 'todo_done' : '')}">
+   							${item.todo_content}
+						</td>
 					    <td>
     						<span class="${item.todo_complete == 1 ? 'status_complete' : 'status_incomplete'}">
        						 ${item.todo_complete == 1 ? '완료' : '미완료'}
    							 </span>
 						</td>
 					    <td>${item.todo_RegDate}</td>
+					    <td>${item.todo_expire_date}</td>
 					    <td>
    						 <form action="<%= request.getContextPath() %>/todolist_complete.tdl" method="post">
         					<input type="hidden" name="todo_no" value="${item.todo_no}">

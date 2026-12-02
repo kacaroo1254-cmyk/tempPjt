@@ -8,24 +8,29 @@ public class TodolistDto {
 		private String todo_content;
 		private int todo_complete;
 		private String todo_RegDate;
+		private String todo_expire_date;
 		
 		public TodolistDto() {}
 
-		public TodolistDto(int todo_no, String mem_id, String todo_content, int todo_complete, String diaryRegDate) {
+		public TodolistDto(int todo_no, String mem_id, String todo_content, int todo_complete, String todo_RegDate, String todo_expire_date) {
 			super();
 			this.todo_no = todo_no;
 			this.mem_id = mem_id;
 			this.todo_content = todo_content;
 			this.todo_complete = todo_complete;
 			this.todo_RegDate = todo_RegDate;
+			this.todo_expire_date = todo_expire_date;
 		}
 		
 		
 
-		public TodolistDto(String mem_id, String todo_content) {
+	
+
+		public TodolistDto(String mem_id, String todo_content, String todo_expire_date) {
 			super();
 			this.mem_id = mem_id;
 			this.todo_content = todo_content;
+			this.todo_expire_date = todo_expire_date;
 		}
 
 		public int getTodo_no() {
@@ -66,6 +71,14 @@ public class TodolistDto {
 
 		public void setTodo_RegDate(String todo_RegDate) {
 			this.todo_RegDate = todo_RegDate;
+		}
+		
+		public String getTodo_expire_date() {
+			return todo_expire_date;
+		}
+
+		public void setTodo_expire_date(String todo_expire_date) {
+			this.todo_expire_date = todo_expire_date;
 		}
 
 	

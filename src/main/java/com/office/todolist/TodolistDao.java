@@ -28,13 +28,14 @@ public class TodolistDao {
 			conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
 			
 			String sql = "insert into tbl_todolist "
-			        + "(mem_id, todo_content) "
+			        + "(mem_id, todo_content, todo_expire_date) "
 			        + "values (?, ?)";
 			
 			pstmt = conn.prepareStatement(sql);
 			
 			pstmt.setString(1, todolistDto.getMem_id());
 			pstmt.setString(2, todolistDto.getTodo_content());
+			pstmt.setString(3, todolistDto.getTodo_expire_date());
 
 			
 			result = pstmt.executeUpdate();
@@ -104,6 +105,7 @@ public class TodolistDao {
 	            String todo_content = rs.getString("todo_content");
 	            int todo_complete = rs.getInt("todo_complete");
 	            String todo_RegDate = rs.getString("todo_RegDate");
+	            String todo_expire_date = rs.getString("todo_expire_date");
 
 	            TodolistDto todolistDto = new TodolistDto();
 
@@ -112,6 +114,7 @@ public class TodolistDao {
 	            todolistDto.setTodo_content(todo_content);
 	            todolistDto.setTodo_complete(todo_complete);
 	            todolistDto.setTodo_RegDate(todo_RegDate);
+	            todolistDto.setTodo_expire_date(todo_expire_date);
 
 	            todolistDtos.add(todolistDto);
 		        }
@@ -218,7 +221,7 @@ public class TodolistDao {
 	    return result;
 	}
 	
-	public int updateTodolist(int todo_no, String mem_id, String todo_content) {
+	public int updateTodolist(int todo_no, String mem_id, String todo_content, String todo_expire_date) {
 
 	    Connection conn = null;
 	    PreparedStatement pstmt = null;
@@ -230,13 +233,14 @@ public class TodolistDao {
 	        conn = DriverManager.getConnection(DatabaseInfo.URL, DatabaseInfo.USER, DatabaseInfo.PASSWORD);
 
 	        String sql = "update tbl_todolist "
-	                   + "set todo_content = ? "
+	                   + "set todo_content = ?, todo_expire_date = ? "
 	                   + "where todo_no = ? and mem_id = ?";
 
 	        pstmt = conn.prepareStatement(sql);
 	        pstmt.setString(1, todo_content);
-	        pstmt.setInt(2, todo_no);
-	        pstmt.setString(3, mem_id);
+	        pstmt.setString(2, todo_expire_date);
+	        pstmt.setInt(3, todo_no);
+	        pstmt.setString(4, mem_id);
 
 	        result = pstmt.executeUpdate();
 
@@ -287,6 +291,7 @@ public class TodolistDao {
 	            todolistDto.setTodo_content(rs.getString("todo_content"));
 	            todolistDto.setTodo_complete(rs.getInt("todo_complete"));
 	            todolistDto.setTodo_RegDate(rs.getString("todo_RegDate"));
+	            todolistDto.setTodo_expire_date(rs.getString("todo_expire_date"));
 
 	        }
 
