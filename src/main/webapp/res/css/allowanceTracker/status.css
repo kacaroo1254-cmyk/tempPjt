@@ -1,0 +1,124 @@
+.at_list {
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+.at_list table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.at_list th,
+.at_list td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.at_list th {
+  color: #fff;
+  background: var(--primary);
+  font-weight: 700;
+}
+
+.at_list tbody tr:hover {
+  background: #f8fafc;
+}
+
+.at_list tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.at_modify_link {
+  display: inline-block;
+  min-width: 52px;
+  padding: 7px 10px;
+  border: 1px solid var(--primary);
+  border-radius: 7px;
+  color: var(--primary);
+  background: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.at_modify_link:hover {
+  color: #fff;
+  background: var(--primary);
+}
+
+.at_delete_link {
+  display: inline-block;
+  min-width: 52px;
+  margin-left: 4px;
+  padding: 7px 10px;
+  border: 1px solid #dc2626;
+  border-radius: 7px;
+  color: #dc2626;
+  background: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.at_delete_link:hover {
+  color: #fff;
+  background: #dc2626;
+}
+
+.at_filter {
+  margin-bottom: 16px;
+}
+
+.at_filter form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.at_filter label {
+  font-weight: 700;
+}
+
+.at_filter input,
+.at_filter select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+}
+
+.at_filter button,
+.at_filter a {
+  display: inline-flex;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid var(--primary);
+  border-radius: 7px;
+  color: #fff;
+  background: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.at_filter a {
+  color: var(--primary);
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  .at_list th,
+  .at_list td {
+    padding: 10px 8px;
+  }
+}
